@@ -1,0 +1,47 @@
+{
+ "01646500": {
+  "name": "Potomac (DC)",
+  "n_test": 3646,
+  "nse_persistence": 0.5072196059919163,
+  "nse_global": 0.5730280324202571,
+  "nse_gated": 0.5481661351622251,
+  "lowflow_rmse_global": 0.45580761396432884,
+  "lowflow_rmse_gated": 0.5137035944787558
+ },
+ "03339000": {
+  "name": "Vermilion (IL)",
+  "n_test": 3646,
+  "nse_persistence": 0.42492834193132456,
+  "nse_global": 0.5370109077447419,
+  "nse_gated": 0.5150581104907266,
+  "lowflow_rmse_global": 0.7585855213541495,
+  "lowflow_rmse_gated": 0.7542649251607689
+ },
+ "06191500": {
+  "name": "Yellowstone (MT)",
+  "n_test": 3646,
+  "nse_persistence": 0.9231079019710111,
+  "nse_global": 0.9447786197731313,
+  "nse_gated": 0.9417202528182752,
+  "lowflow_rmse_global": 0.10557875109039022,
+  "lowflow_rmse_gated": 0.11014668056804637
+ },
+ "09380000": {
+  "name": "Colorado/Lees Ferry (AZ)",
+  "n_test": 3646,
+  "nse_persistence": 0.5357366983637074,
+  "nse_global": 0.6187840564430658,
+  "nse_gated": 0.556351145805763,
+  "lowflow_rmse_global": 0.19317341140360397,
+  "lowflow_rmse_gated": 0.20771385330862432
+ },
+ "12113000": {
+  "name": "Green (WA)",
+  "n_test": 3646,
+  "nse_persistence": 0.660923282193923,
+  "nse_global": 0.7201439619619066,
+  "nse_gated": 0.6891509399454356,
+  "lowflow_rmse_global": 0.14717695208907125,
+  "lowflow_rmse_gated": 0.17975678103646137
+ }
+}

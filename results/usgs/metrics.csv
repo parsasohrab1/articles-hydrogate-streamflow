@@ -1,0 +1,26 @@
+station,name,model,nse_log,rmse_log,nse_flow,rmse_flow,n_test
+01646500,Potomac (DC),persistence,0.5072,0.6776,-0.1068,14282.25,3646
+01646500,Potomac (DC),global,0.5838,0.6228,0.2572,11700.29,3646
+01646500,Potomac (DC),hard_gate,0.5635,0.6378,0.2519,11742.44,3646
+01646500,Potomac (DC),soft_gate,0.5712,0.6321,0.2567,11704.81,3646
+01646500,Potomac (DC),soft_global_blend,0.5869,0.6204,0.2633,11652.44,3646
+03339000,Vermilion (IL),persistence,0.4249,0.9615,-0.5559,2756.96,3646
+03339000,Vermilion (IL),global,0.5547,0.8461,0.1041,2092.01,3646
+03339000,Vermilion (IL),hard_gate,0.5322,0.8673,0.0856,2113.57,3646
+03339000,Vermilion (IL),soft_gate,0.5348,0.8648,0.0864,2112.66,3646
+03339000,Vermilion (IL),soft_global_blend,0.5559,0.845,0.0976,2099.59,3646
+06191500,Yellowstone (MT),persistence,0.9231,0.2478,0.7788,1817.53,3646
+06191500,Yellowstone (MT),global,0.9462,0.2073,0.8185,1646.5,3646
+06191500,Yellowstone (MT),hard_gate,0.9429,0.2136,0.8134,1669.27,3646
+06191500,Yellowstone (MT),soft_gate,0.9449,0.2098,0.819,1644.33,3646
+06191500,Yellowstone (MT),soft_global_blend,0.948,0.2038,0.8238,1622.16,3646
+09380000,Colorado/Lees Ferry (AZ),persistence,0.5357,0.1463,0.3131,2288.4,3646
+09380000,Colorado/Lees Ferry (AZ),global,0.6314,0.1303,0.5593,1832.9,3646
+09380000,Colorado/Lees Ferry (AZ),hard_gate,0.5814,0.1389,0.5092,1934.25,3646
+09380000,Colorado/Lees Ferry (AZ),soft_gate,0.6114,0.1338,0.5397,1873.24,3646
+09380000,Colorado/Lees Ferry (AZ),soft_global_blend,0.6426,0.1284,0.5659,1819.14,3646
+12113000,Green (WA),persistence,0.6609,0.4856,0.1125,1187.15,3646
+12113000,Green (WA),global,0.7288,0.4343,0.3652,1004.02,3646
+12113000,Green (WA),hard_gate,0.7008,0.4562,0.3423,1021.96,3646
+12113000,Green (WA),soft_gate,0.7094,0.4496,0.3511,1015.08,3646
+12113000,Green (WA),soft_global_blend,0.7266,0.4361,0.3703,999.96,3646

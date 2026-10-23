@@ -1,0 +1,13 @@
+01646500: hard_gate NSE(log) WORSE than global by 0.020
+01646500: soft_gate NSE(log) WORSE than global by 0.013
+03339000: hard_gate NSE(log) WORSE than global by 0.023
+03339000: soft_gate NSE(log) WORSE than global by 0.020
+06191500: hard_gate NSE(log) WORSE than global by 0.003
+06191500: soft_gate NSE(log) WORSE than global by 0.001
+09380000: hard_gate NSE(log) WORSE than global by 0.050
+09380000: soft_gate NSE(log) WORSE than global by 0.020
+12113000: hard_gate NSE(log) WORSE than global by 0.028
+12113000: soft_gate NSE(log) WORSE than global by 0.019
+SUMMARY: hard gate worse than global at 5/5 stations; soft gate worse at 5/5 stations.
+NEGATIVE RESULT: the hard gate does not improve on the global model (SRS FR-07).
+runtime_seconds=7.8
