@@ -1,79 +1,28 @@
-# articles-hydrogate-streamflow
-```markdown
-# aeticles-hydrogate-streamflow.md
+# HydroGate – does hydrograph-state gating improve seven-day streamflow forecasts?
 
-## SRS — هیدروگیت: پیش‌بینی جریان رودخانه
+Reproducible benchmark: a global model, a **hard-gated** model (one model per hydrograph state: rising / receding / stable), a **soft (fuzzy) gate**
+and persistence, scored by RMSE and Nash–Sutcliffe efficiency, with an explicit **negative-result report** when gating does not help.
 
-### 1. Introduction
-- **Purpose:** تعریف بنچمارکی برای پیش‌بینی چندروزه‌ی جریان رودخانه با ویژگی‌های تأخیری و فصلی، و آزمایش اثر «دروازه‌ی وضعیت هیدروگراف».
-- **Scope:** پیش‌بینی ۷ روزه برای پنج رودخانه‌ی عمومی USGS (یا داده‌ی مصنوعی معادل)، مقایسه‌ی مدل سراسری با مدل دروازه‌ای.
-- **Definitions:** Persistence، hydrograph state (rising/receding/stable)، gating، RMSE، NSE.
+**Maturity: TRL 4** (laboratory validation on synthetic stations; the requirements document, [docs/SRS.md](docs/SRS.md), asks for a benchmark and an honest negative result, not a patent claim). See [docs/TRL.md](docs/TRL.md).
+Moving to TRL 5 needs real daily series (`hydrogate run --csv station1.csv ...`, columns `date,streamflow`, e.g. five USGS gauges).
 
-### 2. Overall Description
-- **Product Functions:** پیش‌پردازش سری زمانی، ساخت ویژگی‌های تأخیری، آموزش مدل سراسری، آموزش دروازه‌بند، ارزیابی و گزارش مقایسه‌ای.
-- **User Characteristics:** پژوهشگر هیدرولوژی با دانش پایتون و مفاهیم سری زمانی.
-- **Constraints:** داده‌ی عمومی USGS یا داده‌ی مصنوعی؛ بدون نیاز به داده‌ی محرمانه.
-- **Assumptions:** سری‌های جریان روزانه با کیفیت کافی برای آموزش مدل موجود است.
+## Pipeline
+| SRS | What it does | Where |
+|-----|--------------|-------|
+| FR-01 | Load `date,streamflow` CSV, or generate stations | `data.py` |
+| FR-02 | Lag features (day t … t−6) and seasonal sin/cos | `features.build` |
+| FR-03 | Hydrograph state from the change of the last 3 days (past data only) | `features.hydrograph_state` |
+| FR-04 | Global gradient-boosting model, 7-day horizon | `models.Global` |
+| FR-05 | Hard gate: model per state selected by today's state; soft gate with fuzzy memberships | `models.HardGate`, `SoftGate` |
+| FR-06 | RMSE and NSE for persistence, global, hard and soft gate; chronological 70/30 split | `benchmark.py` |
+| FR-07 | Negative-result report | `benchmark.report` |
 
-### 3. Specific Requirements
-- **Functional:**
-  - FR-01: بارگذاری سری زمانی جریان (CSV با ستون‌های date, streamflow).
-  - FR-02: ساخت ویژگی‌های تأخیری (lag 1..L) و ویژگی‌های فصلی (sin/cos روز سال).
-  - FR-03: برچسب‌گذاری وضعیت هیدروگراف بر اساس شیب محلی (میانگین متحرک ۳ روزه): صعودی، فروکش، پایدار.
-  - FR-04: آموزش مدل سراسری (مثلاً Gradient Boosting) برای پیش‌بینی ۷ روزه.
-  - FR-05: آموزش دروازه‌بند سخت: یک مدل جداگانه برای هر وضعیت، با انتخاب مدل بر اساس وضعیت روز جاری.
-  - FR-06: مقایسه‌ی RMSE و NSE مدل سراسری، persistence، و مدل دروازه‌ای.
-  - FR-07: گزارش نتیجه‌ی منفی در صورت بدتر بودن دروازه‌بند.
-- **External Interfaces:** ورودی CSV؛ خروجی CSV با پیش‌بینی‌ها و متریک‌ها.
-- **Performance:** آموزش و ارزیابی برای ۵ ایستگاه در کمتر از ۲ دقیقه.
-- **Design Constraints:** پایتون، pandas، scikit-learn.
+```bash
+pip install -e ".[dev]"
+pytest -q
+hydrogate run --stations 5 --years 4 --out results
+```
 
-### 4. قابلیت ثبت اختراع و نوآوری پیشنهادی
-- **ارزیابی اولیه:** قابلیت ثبت اختراع **پایین**. استفاده از gating در پیش‌بینی رواناب و جریان در پتنت‌های موجود دیده می‌شود. نتیجه‌ی منفی دروازه‌ی سخت نیز ارزش ثبت اختراع را کاهش می‌دهد.
-- **نوآوری پیشنهادی برای SRS (در صورت تمایل به ادامه):** جایگزینی دروازه‌ی سخت با **«دروازه‌ی نرم فازی»** که به‌جای انتخاب یک مدل، ترکیبی وزن‌دار از خروجی مدل‌های تخصصی هر وضعیت را با وزن‌های پیوسته (بر اساس تعلق فازی به هر وضعیت) تولید می‌کند. این می‌تواند به‌عنوان یک بهبود روشی در SRS توصیف شود، اما همچنان ثبت اختراع آن بعید است.
-- **اقدام لازم:** تمرکز SRS بر **بازتولیدپذیری بنچمارک و مستندسازی نتیجه‌ی منفی** باشد، نه ادعای ثبت اختراع.
-
----
-
-## پیوست: کد تولید داده مصنوعی
-
-```python
-#!/usr/bin/env python3
-"""تولید سری زمانی جریان رودخانه مصنوعی برای HydroGate."""
-import numpy as np
-import pandas as pd
-import os
-
-def generate_streamflow(n_days=365 * 4, seed=42):
-    rng = np.random.default_rng(seed)
-    t = np.arange(n_days)
-
-    # مؤلفه فصلی
-    seasonal = 20 + 15 * np.sin(2 * np.pi * t / 365 - np.pi / 2)
-
-    # رویدادهای بارش تصادفی (پالس نمایی)
-    rain = np.zeros(n_days)
-    for _ in range(n_days // 30):
-        start = rng.integers(0, n_days - 10)
-        length = rng.integers(1, 5)
-        rain[start:start + length] += rng.exponential(scale=10, size=length)
-
-    # پاسخ آبخوان (کانولوشن با هسته نمایی)
-    kernel = np.exp(-np.arange(20) / 5.0)
-    baseflow = np.convolve(rain, kernel, mode="full")[:n_days]
-
-    # نویز
-    noise = rng.normal(0, 2, n_days)
-    flow = seasonal + baseflow + noise
-    flow = np.maximum(flow, 0.1)  # جریان غیرمنفی
-
-    dates = pd.date_range("2020-01-01", periods=n_days, freq="D")
-    return pd.DataFrame({"date": dates, "streamflow": flow})
-
-if __name__ == "__main__":
-    out_dir = "data/hydrogate"
-    os.makedirs(out_dir, exist_ok=True)
-    for i in range(1, 6):
-        df = generate_streamflow(seed=100 + i)
-        df.to_csv(f"{out_dir}/station_{i}.csv", index=False)
-    print(f"۵ ایستگاه مصنوعی در {out_dir} تولید شد.")
+## Lab result (5 synthetic stations, 4 years, seed 0; not a hydrological claim)
+Median RMSE: global 11.07, soft gate 11.20, hard gate 11.59, persistence 12.57 (median NSE 0.17 / 0.15 / 0.09 / 0.04).
+The hard gate beats the global model at 2 of 5 stations and the soft gate at 2 of 5, so the report prints **NEGATIVE RESULT**: gating is not worth its complexity on this generator.
