@@ -1,7 +1,7 @@
 # Business Requirements Specification (BRS)
 
 **Product:** HydroGate (articles-hydrogate-streamflow)
-*Reconstructed from the README, the requirements document, the TRL assessment and the tests of this repository. Not reviewed by the owner. A patent attorney must review before publication of method details.*
+*Reconstructed from the README, the requirements document, the TRL assessment and the tests of this repository. Not reviewed by the owner. Do not publish method details covered by filed claims.*
 
 ## 1. Business problem
 Seven-day streamflow forecasts may improve if separate models are used for rising, receding and stable hydrograph states, but it is not obvious that they do.
