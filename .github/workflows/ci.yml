@@ -12,46 +12,38 @@ jobs:
       - run: hydrogate run --stations 3 --years 4 --out results
 
   real-usgs:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -e ".[dev]"
-      - name: Download real USGS daily mean discharge
-        env:
-          USGS_API_KEY: ${{ secrets.USGS_API_KEY }}
-        run: python scripts/download_usgs_daily.py --start 2010-01-01 --end 2024-12-31 --min-stations 5 --min-days 1800
-      - name: Run multi-gauge benchmark on real observations
-        run: |
-          hydrogate run --csv data/real/usgs_daily/USGS_*.csv --out results/usgs_daily
-      - name: Validate data provenance and outputs
+      - name: Validate committed USGS snapshot and manifest
         run: |
           python - <<'PY'
-          import json, pathlib
-          m=json.loads(pathlib.Path("data/real/usgs_daily/manifest.json").read_text())
-          assert len(m["stations"]) >= 5
-          assert all(s["number_downloaded_deduplicated"] >= 1800 for s in m["stations"])
+          import csv, json, pathlib
+          root = pathlib.Path("data/real/usgs_daily")
+          manifest = json.loads((root / "manifest.json").read_text())
+          stations = manifest["stations"]
+          assert len(stations) >= 5
+          total = sum(s["number_downloaded_deduplicated"] for s in stations)
+          assert total >= 1800 * len(stations)
+          for item in stations:
+              p = root / item["file"]
+              assert p.exists(), f"missing committed gauge file: {p}"
+              with p.open(newline="") as handle:
+                  assert sum(1 for _ in csv.DictReader(handle)) == item["number_downloaded_deduplicated"]
           assert pathlib.Path("results/usgs_daily/summary.csv").exists()
           assert pathlib.Path("results/usgs_daily/per_station.csv").exists()
-          print("USGS stations:", len(m["stations"]))
-          print("Total observations:", sum(s["number_downloaded_deduplicated"] for s in m["stations"]))
+          print("USGS gauges:", len(stations), "station-days:", total)
+          print("Retrieved at:", manifest["retrieved_at_utc"])
           PY
-      - name: Commit real data and benchmark outputs
-        run: |
-          git config user.name "hydrogate-usgs-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/real/usgs_daily
-          git add -f results/usgs_daily
-          if git diff --cached --quiet; then
-            echo "No data or benchmark changes to commit."
-          else
-            git commit -m "Add real USGS daily discharge data and multi-gauge benchmark"
-          fi
-          # Concurrent documentation/code commits may land while the multi-gauge
-          # download is running. Rebase the generated snapshot on the latest main.
-          git pull --rebase origin main
-          git push origin main
+      - name: Reproduce multi-gauge benchmark against committed real observations
+        run: hydrogate run --csv data/real/usgs_daily/USGS_*.csv --out results/ci-usgs
+      - name: Upload reproducible real-data benchmark
+        uses: actions/upload-artifact@v4
+        with:
+          name: hydrogate-usgs-benchmark-${{ github.sha }}
+          path: results/ci-usgs/
+          retention-days: 30
