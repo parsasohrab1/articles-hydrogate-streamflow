@@ -38,7 +38,7 @@ Median across seven stations:
 | Raw hard gate | 7,493.59 | 0.018 |
 | Raw soft gate | 7,326.84 | 0.067 |
 | Log1p global | 6,940.78 | 0.215 |
-| Log1p hard gate | 6,982.63 | 0.184 |
+| Log1p hard gate | 6,982.10 | 0.184 |
 | Log1p soft gate | 6,965.14 | 0.194 |
 
 The log1p global model lowers median RMSE by about 5.0% and wins against raw global at five of seven stations. The log1p soft gate wins against log1p global at four of seven stations but has slightly worse median RMSE; log1p hard gate wins at only one of seven. Therefore the target transformation looks promising, but the gating hypothesis is not supported as a general improvement. These are one fixed chronological split per station, not repeated validation or confidence intervals.
