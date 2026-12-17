@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "hydrogate-usgs-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/real/usgs_daily results/usgs_daily
+          git add data/real/usgs_daily
+          git add -f results/usgs_daily
           git diff --cached --quiet || git commit -m "Add real USGS daily discharge data and multi-gauge benchmark"
-          git pull --rebase origin main
           git push origin main
