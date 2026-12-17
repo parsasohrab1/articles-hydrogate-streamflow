@@ -56,3 +56,15 @@ def test_report_flags_negative_result():
 def test_cli(tmp_path):
     cli.main(["run", "--stations", "2", "--years", "3", "--out", str(tmp_path)])
     assert (tmp_path / "summary.csv").exists() and (tmp_path / "verdict.csv").exists()
+
+
+def test_log_models_return_finite_nonnegative_predictions():
+    stations = data.synthetic_stations(2, 365 * 3, seed=7)
+    for station in stations.values():
+        f = features.build(station)
+        split = int(len(f) * 0.7)
+        train, test = f.iloc[:split], f.iloc[split:]
+        for model_cls in (models.LogGlobal, models.LogHardGate, models.LogSoftGate):
+            pred = model_cls().fit(train).predict(test)
+            assert np.isfinite(pred).all()
+            assert (pred >= 0).all()
