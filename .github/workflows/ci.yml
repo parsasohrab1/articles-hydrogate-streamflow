@@ -46,5 +46,12 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data/real/usgs_daily
           git add -f results/usgs_daily
-          git diff --cached --quiet || git commit -m "Add real USGS daily discharge data and multi-gauge benchmark"
+          if git diff --cached --quiet; then
+            echo "No data or benchmark changes to commit."
+          else
+            git commit -m "Add real USGS daily discharge data and multi-gauge benchmark"
+          fi
+          # Concurrent documentation/code commits may land while the multi-gauge
+          # download is running. Rebase the generated snapshot on the latest main.
+          git pull --rebase origin main
           git push origin main
