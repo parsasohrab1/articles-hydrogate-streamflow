@@ -12,7 +12,7 @@ jobs:
       - run: hydrogate run --stations 3 --years 4 --out results
 
   real-usgs:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: write
