@@ -1,0 +1,162 @@
+{
+  "dataset": "USGS Daily Values — mean discharge",
+  "retrieved_at_utc": "2026-12-17T20:49:59.445680+00:00",
+  "api_base": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items",
+  "api_documentation": "https://api.waterdata.usgs.gov/docs/ogcapi/",
+  "parameter_code": "00060",
+  "statistic_id": "00003",
+  "date_range_requested": [
+    "2010-01-01",
+    "2024-12-31"
+  ],
+  "approval_policy": "Approved and provisional rows are retained; approval_status is included for filtering/robustness checks.",
+  "source_note": "USGS public water observations; values are subject to revision where approval_status is Provisional. No synthetic observations are mixed into this directory.",
+  "stations": [
+    {
+      "site_id": "USGS-01491000",
+      "site_name": "Delaware River at Trenton, New Jersey",
+      "requested_start": "2010-01-01",
+      "requested_end": "2024-12-31",
+      "parameter_code": "00060",
+      "statistic_id": "00003",
+      "unit_of_measure": "ft^3/s",
+      "number_matched_api": null,
+      "number_downloaded_deduplicated": 5479,
+      "number_pages": 1,
+      "first_observation": "2010-01-01",
+      "last_observation": "2024-12-31",
+      "approved_observations": 5479,
+      "provisional_or_other_observations": 0,
+      "time_series_ids": [
+        "847d8581ff6c45f58ff7cb90dec31fab"
+      ],
+      "file": "USGS_01491000.csv"
+    },
+    {
+      "site_id": "USGS-01646500",
+      "site_name": "Potomac River at Point of Rocks, Maryland",
+      "requested_start": "2010-01-01",
+      "requested_end": "2024-12-31",
+      "parameter_code": "00060",
+      "statistic_id": "00003",
+      "unit_of_measure": "ft^3/s",
+      "number_matched_api": null,
+      "number_downloaded_deduplicated": 5479,
+      "number_pages": 1,
+      "first_observation": "2010-01-01",
+      "last_observation": "2024-12-31",
+      "approved_observations": 5479,
+      "provisional_or_other_observations": 0,
+      "time_series_ids": [
+        "2cf409b0d9694c01828f5d4ff14586a5"
+      ],
+      "file": "USGS_01646500.csv"
+    },
+    {
+      "site_id": "USGS-05587450",
+      "site_name": "Mississippi River at St. Louis, Missouri",
+      "requested_start": "2010-01-01",
+      "requested_end": "2024-12-31",
+      "parameter_code": "00060",
+      "statistic_id": "00003",
+      "unit_of_measure": "ft^3/s",
+      "number_matched_api": null,
+      "number_downloaded_deduplicated": 5479,
+      "number_pages": 1,
+      "first_observation": "2010-01-01",
+      "last_observation": "2024-12-31",
+      "approved_observations": 5479,
+      "provisional_or_other_observations": 0,
+      "time_series_ids": [
+        "bda68b74ed2e4110902f43f353dcfdd1"
+      ],
+      "file": "USGS_05587450.csv"
+    },
+    {
+      "site_id": "USGS-02035000",
+      "site_name": "James River at Cartersville, Virginia",
+      "requested_start": "2010-01-01",
+      "requested_end": "2024-12-31",
+      "parameter_code": "00060",
+      "statistic_id": "00003",
+      "unit_of_measure": "ft^3/s",
+      "number_matched_api": null,
+      "number_downloaded_deduplicated": 5479,
+      "number_pages": 1,
+      "first_observation": "2010-01-01",
+      "last_observation": "2024-12-31",
+      "approved_observations": 5479,
+      "provisional_or_other_observations": 0,
+      "time_series_ids": [
+        "82f0651868514c99aca948e412e3c1db"
+      ],
+      "file": "USGS_02035000.csv"
+    },
+    {
+      "site_id": "USGS-03353000",
+      "site_name": "Wabash River at Lafayette, Indiana",
+      "requested_start": "2010-01-01",
+      "requested_end": "2024-12-31",
+      "parameter_code": "00060",
+      "statistic_id": "00003",
+      "unit_of_measure": "ft^3/s",
+      "number_matched_api": null,
+      "number_downloaded_deduplicated": 5479,
+      "number_pages": 1,
+      "first_observation": "2010-01-01",
+      "last_observation": "2024-12-31",
+      "approved_observations": 5479,
+      "provisional_or_other_observations": 0,
+      "time_series_ids": [
+        "f56341e8babe40b6833cff5367e58970"
+      ],
+      "file": "USGS_03353000.csv"
+    },
+    {
+      "site_id": "USGS-07020500",
+      "site_name": "Current River at Van Buren, Missouri",
+      "requested_start": "2010-01-01",
+      "requested_end": "2024-12-31",
+      "parameter_code": "00060",
+      "statistic_id": "00003",
+      "unit_of_measure": "ft^3/s",
+      "number_matched_api": null,
+      "number_downloaded_deduplicated": 5479,
+      "number_pages": 1,
+      "first_observation": "2010-01-01",
+      "last_observation": "2024-12-31",
+      "approved_observations": 5479,
+      "provisional_or_other_observations": 0,
+      "time_series_ids": [
+        "95d6017a5c044f60816a6c33fab3b4c4"
+      ],
+      "file": "USGS_07020500.csv"
+    },
+    {
+      "site_id": "USGS-01100000",
+      "site_name": "Connecticut River at Montague City, Massachusetts",
+      "requested_start": "2010-01-01",
+      "requested_end": "2024-12-31",
+      "parameter_code": "00060",
+      "statistic_id": "00003",
+      "unit_of_measure": "ft^3/s",
+      "number_matched_api": null,
+      "number_downloaded_deduplicated": 5479,
+      "number_pages": 1,
+      "first_observation": "2010-01-01",
+      "last_observation": "2024-12-31",
+      "approved_observations": 5479,
+      "provisional_or_other_observations": 0,
+      "time_series_ids": [
+        "542c032f407942ef9263d13967f78087"
+      ],
+      "file": "USGS_01100000.csv"
+    }
+  ],
+  "failed_stations": [
+    {
+      "site_id": "USGS-06765500",
+      "error": "No daily mean discharge observations returned for USGS-06765500"
+    }
+  ]
+}
