@@ -40,7 +40,7 @@ Each site is split chronologically: first 70% for training, later 30% for testin
 | Raw hard gate | 7,493.59 | 0.018 |
 | Raw soft gate | 7,326.84 | 0.067 |
 | Log1p global | 6,940.78 | 0.215 |
-| Log1p hard gate | 6,982.63 | 0.184 |
+| Log1p hard gate | 6,982.10 | 0.184 |
 | Log1p soft gate | 6,965.14 | 0.194 |
 
 The log1p global model reduces median RMSE by about 5.0% relative to the raw global model, improving at 5/7 sites. The log1p soft gate improves on log1p global at 4/7 sites, but not on median RMSE. The log1p hard gate improves on log1p global at 1/7. This supports evaluating a transformed-target baseline further, but does not support a general claim for state gating.
