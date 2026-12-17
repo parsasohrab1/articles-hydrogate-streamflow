@@ -1,8 +1,8 @@
-station,hard_gate_better_than_global,soft_gate_better_than_global,global_better_than_persistence
-USGS_01100000,False,False,True
-USGS_01491000,False,True,False
-USGS_01646500,False,False,True
-USGS_02035000,False,False,True
-USGS_03353000,True,True,True
-USGS_05587450,False,False,True
-USGS_07020500,False,False,True
+station,hard_gate_better_than_global,soft_gate_better_than_global,log_global_better_than_global,log_hard_gate_better_than_log_global,log_soft_gate_better_than_log_global,global_better_than_persistence
+USGS_01100000,False,False,False,False,True,True
+USGS_01491000,False,True,True,False,True,False
+USGS_01646500,False,False,True,False,False,True
+USGS_02035000,False,False,True,False,False,True
+USGS_03353000,True,True,True,True,True,True
+USGS_05587450,False,False,True,False,True,True
+USGS_07020500,False,False,True,False,False,True
