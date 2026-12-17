@@ -1,6 +1,6 @@
 {
   "dataset": "USGS Daily Values — mean discharge",
-  "retrieved_at_utc": "2026-12-17T20:58:23.037380+00:00",
+  "retrieved_at_utc": "2026-12-17T21:01:45.540381+00:00",
   "api_base": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items",
   "api_documentation": "https://api.waterdata.usgs.gov/docs/ogcapi/",
   "parameter_code": "00060",
