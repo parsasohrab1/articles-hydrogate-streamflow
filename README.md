@@ -32,10 +32,10 @@ Source endpoint: [USGS Water Data OGC API](https://api.waterdata.usgs.gov/ogcapi
 | Raw hard gate | 7,493.59 | 0.018 |
 | Raw soft gate | 7,326.84 | 0.067 |
 | **Log1p global** | **6,940.78** | **0.215** |
-| Log1p hard gate | 6,982.63 | 0.184 |
+| Log1p hard gate | 6,982.10 | 0.184 |
 | Log1p soft gate | 6,965.14 | 0.194 |
 
-\`log1p\` global reduced median RMSE by approximately 5.0% relative to the raw global model and beat it at 5/7 stations. However, the log1p hard-gated and soft-gated variants did not improve the median RMSE over log1p global. Log1p soft-gating beat log1p global at 4/7 individual stations, so its benefits are station-specific rather than consistent. The raw hard gate beat the raw global model at 1/7 stations; raw soft gate at 2/7.
+\`log1p\` global reduced median RMSE by approximately 5.0% relative to the raw global model and beat it at 6/7 stations. However, the log1p hard-gated and soft-gated variants did not improve the median RMSE over log1p global. Log1p soft-gating beat log1p global at 4/7 individual stations, so its benefits are station-specific rather than consistent. The raw hard gate beat the raw global model at 1/7 stations; raw soft gate at 2/7.
 
 These results are a negative/mixed finding, not evidence that gating is superior. NSE is negative at several station/model combinations, and there is no hydrologist-in-the-loop acceptance study. Do not market the model as a validated operating forecast service on the basis of this benchmark.
 
