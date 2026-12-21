@@ -133,8 +133,32 @@ class Persistence:
         return f["now"].values.copy()
 
 
+class SeasonalNaive:
+    """Forecast equals discharge on the same calendar position one year before the target time."""
+
+    def fit(self, f):
+        return self
+
+    def predict(self, f):
+        return np.clip(f["seasonal_ref"].to_numpy(dtype=float), 0.0, None)
+
+
+class Climatology:
+    """Mean target discharge per day-of-year from the training sample."""
+
+    def fit(self, f):
+        self._mu = f.groupby("doy")["target"].mean().to_dict()
+        self._fallback = float(f["target"].mean())
+        return self
+
+    def predict(self, f):
+        return np.array([self._mu.get(int(d), self._fallback) for d in f["doy"]], dtype=float)
+
+
 MODELS = {
     "persistence": Persistence,
+    "seasonal_naive": SeasonalNaive,
+    "climatology": Climatology,
     "global": Global,
     "log_global": LogGlobal,
     "hard_gate": HardGate,

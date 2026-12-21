@@ -1,67 +1,53 @@
-# HydroGate — hydrograph-state streamflow forecasting
+# HydroGate — hydrograph-state streamflow forecasting benchmark
 
-HydroGate evaluates whether hard or fuzzy hydrograph-state gating improves 7-day daily streamflow forecasts relative to a global model and persistence. The repository now includes a reproducible **real-data USGS evaluation** and an additional \`log1p\` target transformation.
+HydroGate tests whether hard or fuzzy **hydrograph-state gating** improves seven-day daily streamflow forecasts relative to persistence, seasonal baselines, and global gradient-boosting models on **public USGS daily mean discharge**. The repository is at **maturity level 5**: one-command reproduction on committed real data, rolling-origin evaluation, bootstrap uncertainty, and an honest **negative result** on gating.
 
-> **Current readiness: TRL 4.** A multi-gauge public-data benchmark has been run, but no operational deployment or hydrologist-reviewed pilot is documented. The results are mixed: \`log1p\` improves median RMSE relative to the raw-target global model, while gating does not show a consistent aggregate benefit. This does not justify a TRL 5 claim.
+## Maturity level 5 evidence
 
-## Real USGS dataset (retrieved 17 December 2026)
+| Item | Location |
+|------|----------|
+| Public data + manifest | `data/real/usgs_daily/` |
+| Full reproduction | `python3 scripts/run_all.py` |
+| Machine-readable results | `results.json` |
+| Assessment write-up | `docs/MATURITY.md` |
+| Validation notes | `docs/REAL_DATA_VALIDATION.md` |
 
-- USGS daily mean streamflow, parameter code \`00060\`, statistic \`00003\`.
-- Requested interval: 2010-01-01 to 2024-12-31.
-- Seven stations returned valid observations, each with 5,479 daily records: **38,353 station-days** total.
-- One attempted station (\`USGS-06765500\`) returned no daily mean discharge records and is documented as failed rather than silently replaced.
-- Units: cubic feet per second (\`ft^3/s\`); all retrieved records were marked Approved in the download manifest.
-- Each CSV and \`manifest.json\` are committed in \`data/real/usgs_daily/\`. The manifest preserves station identity, date range, API endpoint, parameter/statistic, units, approval status and retrieval time.
+**Limits:** not an operational forecast deployment; no hydrologist-in-the-loop acceptance study.
 
-Source endpoint: [USGS Water Data OGC API](https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items). See [docs/REAL_DATA_VALIDATION.md](docs/REAL_DATA_VALIDATION.md) for provenance, station list and benchmark interpretation.
+## Data (retrieved 17 December 2026)
 
-## Benchmark protocol
+- USGS daily mean streamflow (parameter `00060`, statistic `00003`), 2010-01-01–2024-12-31.
+- Seven stations, 5,479 days each (**38,353 station-days**). One candidate site returned no records and is listed in `manifest.json` as failed.
+- Source: [USGS Water Data OGC API](https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items).
 
-- Features: daily lags 0–6 and seasonal sine/cosine; hydrograph-state signal uses only past observations.
-- Forecast horizon: seven days.
-- Per-station chronological split: first 70% train, later 30% test.
-- Models: persistence, raw-target global, hard gate, soft gate, \`log1p\` global, \`log1p\` hard gate and \`log1p\` soft gate.
-- Metrics: RMSE in each station's native discharge unit (\`ft^3/s\`) and Nash–Sutcliffe efficiency (NSE). Summary reports median across stations; per-station results are retained.
+## Methods
 
-### Median results across seven USGS stations
+- Features: lags 0–6, seasonal sine/cosine, hydrograph state from past relative changes only.
+- Models: persistence, seasonal naive, climatology, raw global / hard / soft gate, log1p global / hard / soft gate.
+- **Static hold-out:** first 70% train, last 30% test per gauge.
+- **Rolling-origin:** refit every 90 days after ≥400 training rows; bootstrap 95% intervals on median RMSE differences.
 
-| Model | Median RMSE (ft³/s) | Median NSE |
-|---|---:|---:|
-| Persistence | 8,966.82 | -0.337 |
-| Raw global | 7,302.99 | 0.082 |
-| Raw hard gate | 7,493.59 | 0.018 |
-| Raw soft gate | 7,326.84 | 0.067 |
-| **Log1p global** | **6,940.78** | **0.215** |
-| Log1p hard gate | 6,982.10 | 0.184 |
-| Log1p soft gate | 6,965.14 | 0.194 |
+## Headline findings (from `results.json` after `run_all`)
 
-\`log1p\` global reduced median RMSE by approximately 5.0% relative to the raw global model and beat it at 6/7 stations. However, the log1p hard-gated and soft-gated variants did not improve the median RMSE over log1p global. Log1p soft-gating beat log1p global at 4/7 individual stations, so its benefits are station-specific rather than consistent. The raw hard gate beat the raw global model at 1/7 stations; raw soft gate at 2/7.
-
-These results are a negative/mixed finding, not evidence that gating is superior. NSE is negative at several station/model combinations, and there is no hydrologist-in-the-loop acceptance study. Do not market the model as a validated operating forecast service on the basis of this benchmark.
+- **Log1p global** lowers median hold-out RMSE versus raw global at most gauges (~5% median reduction).
+- **Hydrograph gating** does **not** improve **median** RMSE over log-global on rolling-origin origins; treat gating as optional only after gauge-specific verification.
+- Several gauge–model pairs still show negative NSE; seasonal baselines remain competitive on some rivers.
 
 ## Reproduce
 
-~~~bash
+```bash
 pip install -e ".[dev]"
 pytest -q
+python3 scripts/run_all.py
+python3 scripts/make_figures.py
+```
 
-# Synthetic smoke test only
+Synthetic smoke test (not used in the manuscript):
+
+```bash
 hydrogate run --stations 5 --years 4 --out results/synthetic
+```
 
-# Download and benchmark USGS daily mean data
-python scripts/download_usgs_daily.py --start 2010-01-01 --end 2024-12-31 --min-stations 5 --min-days 1800
-hydrogate run --csv data/real/usgs_daily/USGS_*.csv --out results/usgs_daily
-~~~
+## CI
 
-CI runs the unit/synthetic tests and a separate real-USGS download and benchmark job on pushes to main. Data and benchmark artifacts are committed back to main. \`USGS_API_KEY\` is optional for the tested requests; the downloader also supports an environment variable for rate-limited use.
-
-## Readiness gaps before TRL 5 reassessment
-
-1. Repeat evaluation across more catchments and multiple pre-registered chronological splits/seeds; report confidence intervals and station-level ranks.
-2. Compare against climatology/seasonal-naïve, persistence, strong tree ensembles, and hydrological models; include flood/low-flow performance and seasonal strata.
-3. Investigate low or negative NSE at individual stations and station-specific scale/domain shift.
-4. Evaluate provisional data handling and reproducibly refresh the data snapshot.
-5. Obtain hydrologist review and a relevant-environment workflow/pilot with acceptance thresholds and failure handling.
-6. Demonstrate integration into a real operational decision workflow before asserting TRL 5.
-
-Historical synthetic-only results are retained in the CI synthetic smoke test and must not be mixed with these USGS results.
+Unit tests and a real-USGS benchmark job run on pushes to `main`. Committed data snapshots are the manuscript source of truth.

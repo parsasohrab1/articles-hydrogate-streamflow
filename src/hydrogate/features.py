@@ -28,6 +28,9 @@ def build(df, lags=7, horizon=7):
     f["sin"], f["cos"] = np.sin(2 * np.pi * doy / 365.25), np.cos(2 * np.pi * doy / 365.25)
     state, r = hydrograph_state(q)
     f["state"], f["rel_change"] = state, r
+    f["doy"] = doy
+    # value 365 days before the forecast target time (seasonal naive reference)
+    f["seasonal_ref"] = q.shift(-horizon + 365)
     f["target"] = q.shift(-horizon)
     f["now"] = q
     return f.dropna().reset_index(drop=True)
