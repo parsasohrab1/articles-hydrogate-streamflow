@@ -1,0 +1,131 @@
+{
+  "maturity_level": 5,
+  "maturity_note": "Integrated prototype validated on committed public USGS daily mean discharge with chronological hold-out, rolling-origin replay, bootstrap intervals, and named baselines. Not an operational forecast deployment.",
+  "data_provenance": {
+    "source": "USGS Water Data OGC API daily mean discharge",
+    "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items",
+    "manifest": "data/real/usgs_daily/manifest.json",
+    "manifest_sha256": "a9631abea0aa39d96b36fa66c9a3c4a8df81d52c435d81d0633f5ceb3cd03364",
+    "retrieved": null,
+    "station_count": 7,
+    "station_days": 38353
+  },
+  "protocol": {
+    "horizon_days": 7,
+    "holdout_train_fraction": 0.7,
+    "rolling_min_train_rows": 400,
+    "rolling_step_days": 90
+  },
+  "holdout_median_rmse_ft3s": {
+    "climatology": 7712.890281679019,
+    "global": 7299.722443468889,
+    "hard_gate": 7704.927926423197,
+    "log_global": 7011.134048368154,
+    "log_hard_gate": 7110.677224935531,
+    "log_soft_gate": 7039.23155160465,
+    "persistence": 9131.260365891821,
+    "seasonal_naive": 10771.233660997452,
+    "soft_gate": 7582.647384221004
+  },
+  "holdout_median_nse": {
+    "climatology": -0.018214426527216387,
+    "global": 0.08795212926822726,
+    "hard_gate": 0.011318656329006083,
+    "log_global": 0.20848645820942202,
+    "log_hard_gate": 0.17514038114256747,
+    "log_soft_gate": 0.18569911465826894,
+    "persistence": -0.352004431835663,
+    "seasonal_naive": -0.6222372815439174,
+    "soft_gate": 0.02260823537012535
+  },
+  "holdout_verdict_counts": {
+    "hard_gate_better_than_global": 1,
+    "soft_gate_better_than_global": 3,
+    "log_global_better_than_global": 6,
+    "log_hard_gate_better_than_log_global": 1,
+    "log_soft_gate_better_than_log_global": 3,
+    "global_better_than_persistence": 6
+  },
+  "rolling_origin": {
+    "per_station_origins": {
+      "USGS_01100000": 18,
+      "USGS_01491000": 18,
+      "USGS_01646500": 18,
+      "USGS_02035000": 18,
+      "USGS_03353000": 18,
+      "USGS_05587450": 18,
+      "USGS_07020500": 18
+    },
+    "summary": {
+      "persistence": {
+        "median_rmse": 1795.0,
+        "mean_rmse": 10325.965317460319,
+        "n_origins": 126
+      },
+      "global": {
+        "median_rmse": 2846.9030797015694,
+        "mean_rmse": 10172.139260608928,
+        "n_origins": 126
+      },
+      "log_global": {
+        "median_rmse": 1607.725527152823,
+        "mean_rmse": 9616.436116034462,
+        "n_origins": 126
+      },
+      "log_hard_gate": {
+        "median_rmse": 1511.797515762232,
+        "mean_rmse": 9800.408533249489,
+        "n_origins": 126
+      },
+      "log_soft_gate": {
+        "median_rmse": 1598.508523757101,
+        "mean_rmse": 9622.562299241867,
+        "n_origins": 126
+      }
+    },
+    "log_global_vs_global": {
+      "origins_log_global_better": 97,
+      "origins_total": 126,
+      "median_rmse_reduction_raw_minus_log": 1101.455915243851,
+      "rmse_reduction_bootstrap_95": [
+        504.59798278282045,
+        1638.2559612674766
+      ],
+      "pct_median_improvement": 38.68961760929749
+    },
+    "gating_vs_log_global": {
+      "log_hard_gate": {
+        "origins_gate_better_than_log_global": 64,
+        "origins_total": 126,
+        "median_rmse_diff_gate_minus_log_global": -30.84916635763898,
+        "rmse_diff_bootstrap_95": [
+          -473.59051078751963,
+          438.3812234697044
+        ]
+      },
+      "log_soft_gate": {
+        "origins_gate_better_than_log_global": 69,
+        "origins_total": 126,
+        "median_rmse_diff_gate_minus_log_global": -13.636161595886506,
+        "rmse_diff_bootstrap_95": [
+          -423.45149275997846,
+          552.3370480435443
+        ]
+      }
+    }
+  },
+  "headline": {
+    "log_global_median_rmse_holdout": 7011.134048368154,
+    "global_median_rmse_holdout": 7299.722443468889,
+    "pct_median_rmse_reduction_raw_to_log_holdout": 3.953416000891054,
+    "holdout_log_hard_gate_wins_vs_log_global": 1,
+    "holdout_log_soft_gate_wins_vs_log_global": 3,
+    "rolling_origins_total": 126,
+    "rolling_log_global_better_than_raw_origins": 97,
+    "rolling_median_rmse_reduction_pct": 38.68961760929749,
+    "rolling_log_hard_gate_better_origins": 64,
+    "rolling_log_soft_gate_better_origins": 69
+  },
+  "reproduce": "python3 scripts/run_all.py && pytest -q",
+  "git_head": "b4815d44864d2729e6a684ac19e7bde964bf5693"
+}
