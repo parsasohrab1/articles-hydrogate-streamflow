@@ -1,0 +1,185 @@
+{
+  "source": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items",
+  "start": "2010-01-01",
+  "end": "2024-12-31",
+  "parameter": "00060",
+  "statistic": "00003",
+  "stations": [
+    {
+      "site_id": "USGS-01573560",
+      "site_name": "USGS-01573560",
+      "requested_start": "2010-01-01",
+      "requested_end": "2024-12-31",
+      "parameter_code": "00060",
+      "statistic_id": "00003",
+      "unit_of_measure": "ft^3/s",
+      "number_matched_api": null,
+      "number_downloaded_deduplicated": 5479,
+      "number_pages": 1,
+      "first_observation": "2010-01-01",
+      "last_observation": "2024-12-31",
+      "approved_observations": 5479,
+      "provisional_or_other_observations": 0,
+      "time_series_ids": [
+        "f4343d17bebc482c917de1a323cb6540"
+      ],
+      "file": "USGS_01573560.csv.gz",
+      "raw_csv_sha256": "ec75fc6256b51fcf016ad4040e83f91f2e3dbbc7231674eab6ee0ad2ca5a3f19",
+      "sha256": "5ac974ab4ce39da805f2da914f197f6bd27c4c68ef52eedd1ca60007e20b93c3",
+      "committed_columns": [
+        "date",
+        "streamflow",
+        "approval_status",
+        "unit_of_measure"
+      ],
+      "csv_sha256": "ddd36b2f618268f7d3e2334916ad7123e7489aeb6679b6dd1a4c19874975defc"
+    },
+    {
+      "site_id": "USGS-01013500",
+      "site_name": "USGS-01013500",
+      "requested_start": "2010-01-01",
+      "requested_end": "2024-12-31",
+      "parameter_code": "00060",
+      "statistic_id": "00003",
+      "unit_of_measure": "ft^3/s",
+      "number_matched_api": null,
+      "number_downloaded_deduplicated": 5479,
+      "number_pages": 1,
+      "first_observation": "2010-01-01",
+      "last_observation": "2024-12-31",
+      "approved_observations": 5479,
+      "provisional_or_other_observations": 0,
+      "time_series_ids": [
+        "aa8ac20eb72d4fa58ea9c0eaf61e10ee"
+      ],
+      "file": "USGS_01013500.csv.gz",
+      "raw_csv_sha256": "4d584f7d1a473eab7f932077b7f9c9766edc5f7aea748ad34dbdf0acce7409f0",
+      "sha256": "bd0fae73091bf86f345f8c782e635d62aa5770c6ef539da129be0a2d82eb1064",
+      "committed_columns": [
+        "date",
+        "streamflow",
+        "approval_status",
+        "unit_of_measure"
+      ],
+      "csv_sha256": "85562d2a9a9bb5b0c7e86a71430ebb035af31eae45588d557523fdfa3f5e81a8"
+    },
+    {
+      "site_id": "USGS-02177000",
+      "site_name": "USGS-02177000",
+      "requested_start": "2010-01-01",
+      "requested_end": "2024-12-31",
+      "parameter_code": "00060",
+      "statistic_id": "00003",
+      "unit_of_measure": "ft^3/s",
+      "number_matched_api": null,
+      "number_downloaded_deduplicated": 5479,
+      "number_pages": 1,
+      "first_observation": "2010-01-01",
+      "last_observation": "2024-12-31",
+      "approved_observations": 5479,
+      "provisional_or_other_observations": 0,
+      "time_series_ids": [
+        "0d7e7aa425dc4dc294e30afd89db1e02"
+      ],
+      "file": "USGS_02177000.csv.gz",
+      "raw_csv_sha256": "3449149b6dc9ca822d382d6c07057107c5ce9d1001ea3c313d4acd3d41b2a703",
+      "sha256": "50640664c0ed0eae1705a59e691918ce3bcc2a96788c634dafc3184dc2c108c1",
+      "committed_columns": [
+        "date",
+        "streamflow",
+        "approval_status",
+        "unit_of_measure"
+      ],
+      "csv_sha256": "755a99ecca92c7cc092a2b56ffbf912117eddbfcb87a7bdc4ec57300cf278e3f"
+    },
+    {
+      "site_id": "USGS-02358000",
+      "site_name": "USGS-02358000",
+      "requested_start": "2010-01-01",
+      "requested_end": "2024-12-31",
+      "parameter_code": "00060",
+      "statistic_id": "00003",
+      "unit_of_measure": "ft^3/s",
+      "number_matched_api": null,
+      "number_downloaded_deduplicated": 5479,
+      "number_pages": 1,
+      "first_observation": "2010-01-01",
+      "last_observation": "2024-12-31",
+      "approved_observations": 5479,
+      "provisional_or_other_observations": 0,
+      "time_series_ids": [
+        "e01ff58f7d1b4c5489bc373f1d8c5415"
+      ],
+      "file": "USGS_02358000.csv.gz",
+      "raw_csv_sha256": "e5c128a7d981ed5ae044612b36a21b08ada1d26eb29eb496e06679cfc3c0a620",
+      "sha256": "e85feb5028e7669a6f1b3b24e80d046d0112bf7be19817c90138dee1c8e42f32",
+      "committed_columns": [
+        "date",
+        "streamflow",
+        "approval_status",
+        "unit_of_measure"
+      ],
+      "csv_sha256": "c0b2566d5bcf169bf4cd91ab62395f94181d08523ac8a302c2b9663ce0092f12"
+    },
+    {
+      "site_id": "USGS-09380000",
+      "site_name": "USGS-09380000",
+      "requested_start": "2010-01-01",
+      "requested_end": "2024-12-31",
+      "parameter_code": "00060",
+      "statistic_id": "00003",
+      "unit_of_measure": "ft^3/s",
+      "number_matched_api": null,
+      "number_downloaded_deduplicated": 5479,
+      "number_pages": 1,
+      "first_observation": "2010-01-01",
+      "last_observation": "2024-12-31",
+      "approved_observations": 5479,
+      "provisional_or_other_observations": 0,
+      "time_series_ids": [
+        "925d13501026437bb82f4d02caf7222b"
+      ],
+      "file": "USGS_09380000.csv.gz",
+      "raw_csv_sha256": "1b7fa1ce12e5d29307375b1ffbc3f90100575854bda1465aada817f3a7f40596",
+      "sha256": "7c4905eadcf0157804bb0307d1f8edc5c735dae86c04251b440fd69d01254b75",
+      "committed_columns": [
+        "date",
+        "streamflow",
+        "approval_status",
+        "unit_of_measure"
+      ],
+      "csv_sha256": "1dd8197845388248e78d9ef4a44214c78c05ce5cf3d313fbe4d2f795b4e21673"
+    },
+    {
+      "site_id": "USGS-11447650",
+      "site_name": "USGS-11447650",
+      "requested_start": "2010-01-01",
+      "requested_end": "2024-12-31",
+      "parameter_code": "00060",
+      "statistic_id": "00003",
+      "unit_of_measure": "ft^3/s",
+      "number_matched_api": null,
+      "number_downloaded_deduplicated": 2099,
+      "number_pages": 1,
+      "first_observation": "2010-01-01",
+      "last_observation": "2015-09-30",
+      "approved_observations": 2099,
+      "provisional_or_other_observations": 0,
+      "time_series_ids": [
+        "48367a4a3bfd4576bcd1fd559e9602a3"
+      ],
+      "file": "USGS_11447650.csv.gz",
+      "raw_csv_sha256": "60d389cd928e94a7e8db7e0c6911f1a480d5d2ff140218cb1c4cb9ab81946e79",
+      "sha256": "c3f346c4b8f937b49f706484a1b1f4f874c678c7b6610385300dedb8247762f0",
+      "committed_columns": [
+        "date",
+        "streamflow",
+        "approval_status",
+        "unit_of_measure"
+      ],
+      "csv_sha256": "8ec2acf61b6bfe08551d3307c2e772fcf6197f73ff97c368a773be9b35cb7a6e"
+    }
+  ],
+  "retrieval_date": "2026-12-31",
+  "note": "USGS public measurements; compact CSV retains date, streamflow, approval and unit. Raw CSV SHA-256 records exact full retrieved files; download script can regenerate source snapshot subject to USGS revisions."
+}

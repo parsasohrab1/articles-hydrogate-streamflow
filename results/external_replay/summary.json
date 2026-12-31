@@ -1,0 +1,290 @@
+{
+  "site_records": [
+    {
+      "site": "USGS_01100000",
+      "approved_rows": 5479,
+      "scale": 6450.0,
+      "high": 20000.0,
+      "group": "development"
+    },
+    {
+      "site": "USGS_01491000",
+      "approved_rows": 5479,
+      "scale": 89.35,
+      "high": 301.5,
+      "group": "development"
+    },
+    {
+      "site": "USGS_01646500",
+      "approved_rows": 5479,
+      "scale": 6930.0,
+      "high": 24850.0,
+      "group": "development"
+    },
+    {
+      "site": "USGS_02035000",
+      "approved_rows": 5479,
+      "scale": 3305.0,
+      "high": 13300.0,
+      "group": "development"
+    },
+    {
+      "site": "USGS_03353000",
+      "approved_rows": 5479,
+      "scale": 958.0,
+      "high": 4495.0,
+      "group": "development"
+    },
+    {
+      "site": "USGS_05587450",
+      "approved_rows": 5479,
+      "scale": 111000.0,
+      "high": 300000.0,
+      "group": "development"
+    },
+    {
+      "site": "USGS_07020500",
+      "approved_rows": 5479,
+      "scale": 218000.0,
+      "high": 525500.0,
+      "group": "development"
+    },
+    {
+      "site": "USGS_01013500",
+      "approved_rows": 5479,
+      "scale": 1155.0,
+      "high": 3730.0,
+      "group": "external"
+    },
+    {
+      "site": "USGS_01573560",
+      "approved_rows": 5479,
+      "scale": 545.5,
+      "high": 1795.0,
+      "group": "external"
+    },
+    {
+      "site": "USGS_02177000",
+      "approved_rows": 5479,
+      "scale": 392.5,
+      "high": 1090.0,
+      "group": "external"
+    },
+    {
+      "site": "USGS_02358000",
+      "approved_rows": 5479,
+      "scale": 7160.0,
+      "high": 29500.0,
+      "group": "external"
+    },
+    {
+      "site": "USGS_09380000",
+      "approved_rows": 5479,
+      "scale": 13600.0,
+      "high": 21850.0,
+      "group": "external"
+    },
+    {
+      "site": "USGS_11447650",
+      "reason": "less than 95% approved history/full-period completeness",
+      "rows": 2099,
+      "group": "external"
+    }
+  ],
+  "development_gauges": 7,
+  "external_gauges": 5,
+  "train_rows": 10178,
+  "calibration_rows": 7616,
+  "test_rows": 21840,
+  "train_target_max": "2016-12-31 00:00:00",
+  "calibration_target_max": "2019-12-31 00:00:00",
+  "radii": {
+    "pooled": 0.579712591594715,
+    "rising": 0.797224678335818,
+    "falling": 0.7382430057945157,
+    "stable": 0.4624303469513451
+  },
+  "warning_threshold": 0.23023818160328355,
+  "warnings_median_by_gauge": [
+    {
+      "group": "development",
+      "model": "calibrated_classifier",
+      "n": 1820.0,
+      "positive": 121.0,
+      "alerts": 165.0,
+      "recall": 0.18439716312056736,
+      "false_alarm_rate": 0.07580174927113703,
+      "precision": 0.1793103448275862
+    },
+    {
+      "group": "development",
+      "model": "persistence",
+      "n": 1820.0,
+      "positive": 121.0,
+      "alerts": 121.0,
+      "recall": 0.2602739726027397,
+      "false_alarm_rate": 0.05422740524781341,
+      "precision": 0.2602739726027397
+    },
+    {
+      "group": "development",
+      "model": "point_forecast",
+      "n": 1820.0,
+      "positive": 121.0,
+      "alerts": 32.0,
+      "recall": 0.08333333333333333,
+      "false_alarm_rate": 0.011867582760774516,
+      "precision": 0.1
+    },
+    {
+      "group": "external",
+      "model": "calibrated_classifier",
+      "n": 1820.0,
+      "positive": 153.0,
+      "alerts": 173.0,
+      "recall": 0.2094017094017094,
+      "false_alarm_rate": 0.07976539589442816,
+      "precision": 0.22685185185185186
+    },
+    {
+      "group": "external",
+      "model": "persistence",
+      "n": 1820.0,
+      "positive": 153.0,
+      "alerts": 153.0,
+      "recall": 0.2606837606837607,
+      "false_alarm_rate": 0.05865102639296188,
+      "precision": 0.2606837606837607
+    },
+    {
+      "group": "external",
+      "model": "point_forecast",
+      "n": 1820.0,
+      "positive": 153.0,
+      "alerts": 25.0,
+      "recall": 0.03349282296650718,
+      "false_alarm_rate": 0.007845934379457917,
+      "precision": 0.33116883116883117
+    }
+  ],
+  "median_per_gauge": [
+    {
+      "group": "development",
+      "model": "boosted_pooled",
+      "n": 1820.0,
+      "normalized_mae": 0.6912346891461227,
+      "mae_ft3s": 3650.43733470946,
+      "nse": 0.20228084406244662,
+      "high_flow_n": 121.0,
+      "high_flow_recall": 0.08333333333333333,
+      "false_alarm_rate": 0.011867582760774516,
+      "coverage": 0.9241758241758242,
+      "normalized_width": 2.7868558051822503,
+      "high_flow_coverage": 0.3111111111111111
+    },
+    {
+      "group": "development",
+      "model": "boosted_regime",
+      "n": 1820.0,
+      "normalized_mae": 0.6912346891461227,
+      "mae_ft3s": 3650.43733470946,
+      "nse": 0.20228084406244662,
+      "high_flow_n": 121.0,
+      "high_flow_recall": 0.08333333333333333,
+      "false_alarm_rate": 0.011867582760774516,
+      "coverage": 0.9043956043956044,
+      "normalized_width": 2.8839610854338553,
+      "high_flow_coverage": 0.39555555555555555
+    },
+    {
+      "group": "development",
+      "model": "persistence",
+      "n": 1820.0,
+      "normalized_mae": 0.8125558568415712,
+      "mae_ft3s": 4863.285714285715,
+      "nse": -0.3345012595270318,
+      "high_flow_n": 121.0,
+      "high_flow_recall": 0.2602739726027397,
+      "false_alarm_rate": 0.05422740524781341,
+      "coverage": NaN,
+      "normalized_width": NaN,
+      "high_flow_coverage": NaN
+    },
+    {
+      "group": "development",
+      "model": "seasonal_climatology",
+      "n": 1820.0,
+      "normalized_mae": 0.7075614068471211,
+      "mae_ft3s": 4205.314835164835,
+      "nse": 0.05965222267323789,
+      "high_flow_n": 121.0,
+      "high_flow_recall": 0.0,
+      "false_alarm_rate": 0.0,
+      "coverage": NaN,
+      "normalized_width": NaN,
+      "high_flow_coverage": NaN
+    },
+    {
+      "group": "external",
+      "model": "boosted_pooled",
+      "n": 1820.0,
+      "normalized_mae": 0.7050909135147794,
+      "mae_ft3s": 611.8861168165798,
+      "nse": 0.06666800387533467,
+      "high_flow_n": 153.0,
+      "high_flow_recall": 0.03349282296650718,
+      "false_alarm_rate": 0.007845934379457917,
+      "coverage": 0.9417582417582417,
+      "normalized_width": 2.7218234218919477,
+      "high_flow_coverage": 0.5
+    },
+    {
+      "group": "external",
+      "model": "boosted_regime",
+      "n": 1820.0,
+      "normalized_mae": 0.7050909135147794,
+      "mae_ft3s": 611.8861168165798,
+      "nse": 0.06666800387533467,
+      "high_flow_n": 153.0,
+      "high_flow_recall": 0.03349282296650718,
+      "false_alarm_rate": 0.007845934379457917,
+      "coverage": 0.9291208791208792,
+      "normalized_width": 2.9305775148140336,
+      "high_flow_coverage": 0.48564593301435405
+    },
+    {
+      "group": "external",
+      "model": "persistence",
+      "n": 1820.0,
+      "normalized_mae": 0.8627717505424514,
+      "mae_ft3s": 516.0743956043956,
+      "nse": 0.17751232449254262,
+      "high_flow_n": 153.0,
+      "high_flow_recall": 0.2606837606837607,
+      "false_alarm_rate": 0.05865102639296188,
+      "coverage": NaN,
+      "normalized_width": NaN,
+      "high_flow_coverage": NaN
+    },
+    {
+      "group": "external",
+      "model": "seasonal_climatology",
+      "n": 1820.0,
+      "normalized_mae": 0.7997346924386338,
+      "mae_ft3s": 734.0960989010988,
+      "nse": -0.08294477138678258,
+      "high_flow_n": 153.0,
+      "high_flow_recall": 0.0,
+      "false_alarm_rate": 0.0,
+      "coverage": NaN,
+      "normalized_width": NaN,
+      "high_flow_coverage": NaN
+    }
+  ],
+  "model_sha256": "758a92fa972142eaa4c507c4b250064cc1db74b05d2168096b8f2fb9ae169a22",
+  "limitations": [
+    "External means gauge-held-out relative to this fit; overlap with the separate 120-gauge paper has not been verified.",
+    "No meteorological forcing, no independent operator review; not a TRL5 or real-time warning claim.",
+    "Serial dependence and distribution shift invalidate unconditional finite-sample exchangeability guarantees."
+  ]
+}
