@@ -1,25 +1,30 @@
 name: Gauge-held-out external replay
 on:
   push:
-    paths:
-      - 'src/hydrogate/external_replay.py'
-      - 'tests/test_external_replay.py'
-      - 'data/real/usgs_external/**'
-      - '.github/workflows/external-replay.yml'
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   replay:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install -e '.[dev]'
+          python-version: '3.12'
+      - run: pip install -r requirements-replay.txt -e '.[dev]'
+      - run: pip freeze
       - run: pytest -q
-      - run: OMP_NUM_THREADS=2 python -m hydrogate.external_replay --out /tmp/external-replay
+      - name: Retrain on the committed USGS snapshot
+        run: python -m hydrogate.external_replay --out /tmp/external-replay
+      - name: Compare predictions, intervals and warnings to the frozen report
+        run: python -m hydrogate.check_replay /tmp/external-replay
       - uses: actions/upload-artifact@v4
         with:
           name: external-replay
