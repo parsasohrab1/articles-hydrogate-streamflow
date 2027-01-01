@@ -38,7 +38,7 @@ threshold-calibrated classifier's median recall 0.2094 and false-positive fracti
 operational warning. These are historical replay results, not real-time performance
 or guarantees under temporal dependence or domain shift.
 Five local protocol tests passed via direct execution (pytest unavailable locally);
-CI is configured but not yet verified.
+For the subsequent CI audit, see below.
 
 ## Readiness and submission gate
 TRL 4 retained. TRL 5 requires verified relevant-environment pilot, hydrologist
@@ -48,3 +48,35 @@ portal exclusivity is checked. Five external sites were unseen by this specific
 model; overlap with the separate 120-gauge paper has not been established.
 Do not present this as a 120-gauge rerun. No claim of scientific novelty or
 operational hazard readiness is made. 
+
+## Replay audit and regression gate (2027-01-01)
+
+[Run 53014000837](https://github.com/parsasohrab1/articles-hydrogate-streamflow/actions/runs/53014000837)
+passed tests and retrained, but did not check agreement with the saved benchmark.
+With Python 3.11, NumPy 2.4.6, pandas 3.1.2 and scikit-learn 1.9.1, the external
+medians differed (pooled normalized MAE 0.706742, NSE 0.063341, coverage 0.945055;
+classifier recall 0.213675 and false-positive fraction 0.076833). This comparison
+does not identify which change caused the drift.
+
+Use a clean Python 3.12 environment from the repository root:
+
+```sh
+python -m pip install -r requirements-replay.txt -e '.[dev]'
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+out=$(mktemp -d)
+python -m pytest -q
+python -m hydrogate.external_replay --out "$out"
+python -m hydrogate.check_replay "$out"
+```
+
+The pinned replay fits both models from scratch. Two local runs matched the
+frozen report (pooled normalized MAE 0.705091, NSE 0.066668, coverage 0.941758;
+classifier recall 0.209402 and false-positive fraction 0.079765).
+CI checks all three metric tables, summary medians, split metadata, fitted
+radii and warning threshold, plus the 360 published sample rows (first 30 per
+gauge). The full replay must have the expected row count and unique site/origin
+pairs. Metric and sample tolerances are 1e-10 absolute and relative. This is not
+a byte-for-byte guarantee across platforms: serialized model hashes can differ,
+and no saved model is loaded. On failure inspect the environment and outputs;
+do not replace reference data just to pass the check. The classifier still
+trails persistence, and this test does not constitute operational validation.
