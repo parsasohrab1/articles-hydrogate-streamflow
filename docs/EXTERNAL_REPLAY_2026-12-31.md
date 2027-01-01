@@ -45,7 +45,11 @@ TRL 4 retained. TRL 5 requires verified relevant-environment pilot, hydrologist
 review, prospective high-flow performance and signed acceptance criteria.
 No final submission of HYDROL91215 or related WRENG-8097/HEENG records until current
 portal exclusivity is checked. Five external sites were unseen by this specific
-model; overlap with the separate 120-gauge paper has not been established.
+model. A subsequent ID check against the [archived 120-gauge list](https://github.com/parsasohrab1/articles-Advances-in-Water-Resources-claude/blob/f385a9de4ca79c10a33c2bc01ce2c0c57872508b/results/gauges.csv)
+found two shared external stations (01013500 and 09380000) and no shared
+development stations. Thus only three of five held-out sites are absent from
+that list. This updates the historical uncertainty in the frozen summary without
+changing the experiment; it does not identify any files lodged with a journal.
 Do not present this as a 120-gauge rerun. No claim of scientific novelty or
 operational hazard readiness is made. 
 
